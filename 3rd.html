@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Girlfriend's Day</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="3rd.css" />
+</head>
+<body>
+  <main class="card" aria-label="Editable love letter">
+    <div class="envelope" aria-label="Envelope">
+      <div class="flap" aria-hidden="true">
+        <div class="to-label">To: <span id="toName" contenteditable="true" aria-label="Recipient name">My Love</span></div>
+      </div>
+      <div class="body">
+        <div class="letter" aria-label="Letter">
+          <h1 contenteditable="true" aria-label="Heading">Happy Girlfriend's Day</h1>
+          <div class="message" id="messageText" aria-label="Letter message" contenteditable="true">
+            To my dearest Girl,<br><br>
+            Ill appologize my entry is late but pinag effortan kotong code nato but set that aside. I just wanna say Happy Girlfriend Day even tho lets say nag end tayo still i wanna make this letter for you since you deserve it 
+            and mostly im still inlove with you kahit we both know were both gettng distant to each other, still my love for you haven't change. you're the calm and the warmth of love that stays inside me.
+            And i thank you for coloring my life with laughter, kindness, and your presence on not giving up on me and being there for me through my lowest time. I'm grateful for every thing you did for me 
+            especially those shared moments, every tampuhan, every kulitan, and every quiet smile, Im always be grateful experiencing your love for me. Im thankful for every sacrifices you made for me and every tears 
+            you cry because of me and i appologize of every actions i made which hurted you. But then again Happy Girlfriends day again mylove i apologive late ang entry nako hehe i hope this is enough to atleasts put 
+            a smile in your face and ease your stress since its one of the reason why fell inlove with you and you do look so pretty everytime you smile  :) iloveyou so so much hehe and i appologize since im not good with words rin.
+             <br><br>
+          </div>
+          <div class="signature" contenteditable="true" aria-label="Signature">
+            With all my love,<br><span id="fromName">Your One and Only Ethan
+        </div>
+        <button class="toggle-btn" aria-label="Open or close envelope">Open Letter</button>
+      </div>
+    </div>
+    <div class="hearts" aria-hidden="true">
+      <div class="heart" style="--i:0;"></div>
+      <div class="heart" style="--i:1;"></div>
+      <div class="heart" style="--i:2;"></div>
+      <div class="heart" style="--i:3;"></div>
+      <div class="heart" style="--i:4;"></div>
+    </div>
+    <div class="note">Click "Open Letter" to reveal. Edit any text directly.</div>
+  </main>
+
+  <script>
+    // Envelope open/close toggle
+    const envelope = document.querySelector('.envelope');
+    const toggleBtn = document.querySelector('.toggle-btn');
+    const letter = document.querySelector('.letter');
+    const messageDiv = document.getElementById('messageText');
+    let opened = false;
+
+    // Typewriter effect for message when opening
+    function typeWriter(text, el, callback) {
+      el.textContent = '';
+      let i = 0;
+      const raw = text.replace(/\n/g, '\n');
+      function step() {
+        if (i <= raw.length) {
+          el.textContent = raw.slice(0, i);
+          i++;
+          setTimeout(step, 30);
+        } else if (callback) callback();
+      }
+      step();
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      opened = !opened;
+      envelope.classList.toggle('open', opened);
+      toggleBtn.textContent = opened ? 'Close Letter' : 'Open Letter';
+
+      if (opened) {
+        // capture current rich content as plain text for typewriter
+        const current = messageDiv.innerHTML.replace(/<br\s*\/?>/g, '\n').replace(/<\/?[^>]+(>|$)/g, '');
+        typeWriter(current, messageDiv);
+      }
+    });
+
+    // Restore editable HTML after typewriter finishes to allow further editing
+    messageDiv.addEventListener('blur', () => {
+      // no-op: user can edit freely
+    });
+
+    // Accessibility: Enter toggles
+    toggleBtn.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleBtn.click();
+      }
+    });
+  </script>
+</body>
+</html>

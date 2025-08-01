@@ -1,0 +1,195 @@
+:root {
+  --bg: #1e1b33;
+  --card: #fff5fb;
+  --accent: #ff5fa2;
+  --text: #3f2f56;
+  --radius: 16px;
+  --shadow: 0 30px 80px -10px rgba(0,0,0,0.4);
+  font-family: "Inter", system-ui,-apple-system,sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 25% 30%, #3a2f5e 0%, var(--bg) 90%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: #222;
+}
+
+.card {
+  position: relative;
+  width: 360px;
+  max-width: 100%;
+  perspective: 900px;
+  padding: 14px;
+}
+
+.envelope {
+  position: relative;
+  background: linear-gradient(135deg,#ffe8f0 0%,#fff 80%);
+  border-radius: var(--radius);
+  padding-top: 70px;
+  overflow: visible;
+  transition: transform .5s ease;
+  box-shadow: var(--shadow);
+}
+
+.envelope .flap {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  right: 0;
+  height: 70px;
+  background: linear-gradient(135deg,var(--accent) 0%,#ffbadf 90%);
+  border-radius: var(--radius) var(--radius) 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transform-origin: top;
+  transition: transform .6s cubic-bezier(0.4,0,0.2,1);
+  z-index: 2;
+}
+
+.envelope.open .flap {
+  transform: rotateX(-150deg);
+}
+
+.body {
+  position: relative;
+  padding: 18px 16px 24px;
+}
+
+.letter {
+  background: #fff;
+  border-radius: 10px;
+  padding: 16px 18px 12px;
+  box-shadow: 0 25px 60px -5px rgba(0,0,0,0.2);
+  transform: translateY(40px) scale(0.95);
+  transition: transform .5s ease, opacity .4s ease;
+  opacity: 0;
+  overflow-wrap: break-word;
+  min-height: 220px;
+  position: relative;
+}
+
+.envelope.open .letter {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.letter h1 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #d82d7b;
+  letter-spacing: 0.5px;
+}
+
+.message {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text);
+  white-space: pre-wrap;
+  min-height: 110px;
+  outline: none;
+}
+
+.signature {
+  margin-top: 14px;
+  font-style: italic;
+  text-align: right;
+  font-weight: 600;
+  color: #5f4b7a;
+  outline: none;
+}
+
+.toggle-btn {
+  margin-top: 14px;
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  width: 100%;
+  transition: transform .2s ease;
+}
+
+.toggle-btn:active {
+  transform: scale(0.97);
+}
+
+.hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart {
+  --size: 14px;
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: var(--accent);
+  transform: rotate(45deg);
+  top: calc(100% + 10px);
+  left: 50%;
+  margin-left: -7px;
+  border-radius: 50% 50% 0 0;
+  animation: float 6s infinite ease-in-out;
+  filter: drop-shadow(0 0 12px rgba(255,95,162,0.8));
+  opacity: 0;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  background: var(--accent);
+  border-radius: 50%;
+}
+.heart::before {
+  top: -7px;
+  left: 0;
+}
+.heart::after {
+  left: 7px;
+  top: 0;
+}
+.heart:nth-child(1) { left: 20%; animation-delay: 0s; animation-duration:7s; }
+.heart:nth-child(2) { left: 80%; animation-delay: 1.2s; animation-duration:6.5s; }
+.heart:nth-child(3) { left: 50%; animation-delay: 2s; animation-duration:5.5s; }
+.heart:nth-child(4) { left: 35%; animation-delay: 3s; animation-duration:8s; }
+.heart:nth-child(5) { left: 65%; animation-delay: 1.5s; animation-duration:6s; }
+
+@keyframes float {
+  0% { transform: translate(-50%, 0) rotate(45deg) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  50% { transform: translate(-50%, -80px) rotate(45deg) scale(1.1); }
+  80% { opacity: 1; }
+  100% { transform: translate(-50%, -160px) rotate(45deg) scale(1); opacity: 0; }
+}
+
+.note {
+  margin-top: 12px;
+  font-size: 0.65rem;
+  text-align: center;
+  color: #d3cfe0;
+}
+
+#toName, .message, .signature, h1 {
+  outline: none;
+  cursor: text;
+}
